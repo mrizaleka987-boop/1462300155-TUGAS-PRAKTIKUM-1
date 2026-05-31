@@ -9,7 +9,6 @@ class Praktikum1Page extends StatefulWidget {
 
 class _Praktikum1PageState extends State<Praktikum1Page> {
   bool tampilDetail = false;
-  int selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -21,29 +20,7 @@ class _Praktikum1PageState extends State<Praktikum1Page> {
         centerTitle: true,
       ),
 
-      body: selectedIndex == 0
-          ? (tampilDetail ? detailBuku() : menuKategori())
-          : selectedIndex == 1
-          ? halamanKoleksi()
-          : halamanProfil(),
-
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: selectedIndex,
-        selectedItemColor: Colors.indigo,
-        onTap: (index) {
-          setState(() {
-            selectedIndex = index;
-          });
-        },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Beranda"),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book),
-            label: "Koleksi",
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profil"),
-        ],
-      ),
+      body: tampilDetail ? detailBuku() : menuKategori(),
     );
   }
 
@@ -303,29 +280,5 @@ class _Praktikum1PageState extends State<Praktikum1Page> {
         ),
       ),
     );
-  }
-
-  // ================= HALAMAN KOLEKSI =================
-
-  Widget halamanKoleksi() {
-    return const Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.menu_book, size: 80, color: Colors.indigo),
-          SizedBox(height: 15),
-          Text(
-            "Daftar Koleksi Buku",
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ================= HALAMAN PROFIL =================
-
-  Widget halamanProfil() {
-    return const SizedBox();
   }
 }
